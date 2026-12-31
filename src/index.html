@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARJO Workout</title><link rel="icon" href="../assets/icon-64.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+<img class="brand-icon" src="../assets/icon-64.png" alt="">
+<div class="brand-text"><h1>ARJO Workout</h1><p>Offline training log — sets, volume, personal records, weekly streak</p></div></header>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu">
+<div class="drawer-head"><img class="brand-icon" src="../assets/icon-64.png" alt=""><strong>ARJO Workout</strong>
+<button id="drawerClose" class="icon-btn" aria-label="Close menu">✕</button></div>
+<nav class="drawer-nav"><button data-view="main" class="nav-item is-active">Workout</button><button data-view="guide" class="nav-item">Guide</button></nav>
+<div class="arj-menu-foot"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></div></aside>
+<main id="main">
+
+<section id="view-main" class="view is-active" aria-label="Workout">
+<div class="toolbar"><button id="exportCsv" class="btn btn-ghost">Export CSV</button>
+<button id="exportJson" class="btn btn-ghost">Export JSON</button>
+<button id="importJson" class="btn btn-ghost">Import JSON…</button>
+<span id="status" class="muted grow" role="status"></span></div>
+<div class="stat-grid">
+<div class="stat"><span>Workouts (7 days)</span><b id="statWeek">–</b></div>
+<div class="stat"><span>Volume (7 days)</span><b id="statVol">–</b></div>
+<div class="stat"><span>Day streak</span><b id="statStreak">–</b></div>
+<div class="stat"><span>Total entries</span><b id="statTotal">–</b></div></div>
+<div class="panel"><h3>Log exercise</h3>
+<div class="form-row">
+<label>Date<input id="wDate" type="date"></label>
+<label>Exercise<input id="wExercise" maxlength="60" list="exList" placeholder="Squat"><datalist id="exList"></datalist></label>
+<label>Sets<input id="wSets" type="number" min="1" max="100" step="1" value="3"></label>
+<label>Reps<input id="wReps" type="number" min="1" max="1000" step="1" value="8"></label>
+<label>Weight (kg)<input id="wWeight" type="number" min="0" max="2000" step="0.5" value="0"></label>
+<label>Minutes (cardio)<input id="wMinutes" type="number" min="0" max="1440" step="1" value="0"></label></div>
+<div class="toolbar"><button id="addEntry" class="btn btn-gold">Add entry</button>
+<label class="grow">Search<input id="search" maxlength="80" placeholder="Filter history…"></label></div>
+<p class="muted small">Bodyweight work: weight 0. Cardio: sets and reps 1, minutes as trained.</p></div>
+<div class="panel"><h3>Personal records</h3><div id="prList" class="card-list"></div></div>
+<div class="panel"><h3>History</h3><div id="history" class="card-list"></div></div>
+</section>
+
+<section id="view-guide" class="view guide" aria-label="Guide"><h2>Guide</h2><p>Log each exercise with date, sets, reps, and weight in kilograms. Volume (sets × reps × weight), the last-7-days totals, and your day streak update instantly. Use weight 0 for bodyweight work and the minutes field for cardio.</p><p><strong>Personal records</strong> show the heaviest weight per exercise and an estimated one-rep max (Epley formula) from your best set — an estimate for planning, not a tested maximum. Train within your ability and stop if something hurts.</p><p>Everything autosaves on this device. Export CSV for a spreadsheet, export JSON to back up, and import JSON to restore — the file is validated and you confirm before anything is replaced.</p></section>
+</main>
+<footer class="arj-footer"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></footer>
+<script src="core.js"></script><script src="renderer.js"></script>
+</body></html>
